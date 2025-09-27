@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Models
+namespace CustomAuthentication.Models
 {
     public class User
     {
@@ -22,7 +22,7 @@ namespace Models
     public class UserPasswordUpdateModel
     {
         [Key]
-        public Guid Id { get; set; }
+        public string OldLogin { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
 

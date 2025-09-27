@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Models;
+using CustomAuthentication.Models;
 
 namespace CustomAuthentication
 {

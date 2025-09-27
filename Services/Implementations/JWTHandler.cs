@@ -39,6 +39,11 @@ namespace CustomAuthentication.Services.Implementations
                 IJwtAlgorithm algorithm = new RS256Algorithm(RSA256Key, RSA256Key);
                 IJwtDecoder decoder = new JwtDecoder(serializer, validator, urlEncoder, algorithm);
 
+                if (token.StartsWith("Bearer "))
+                {
+                    token = token.Substring("Bearer ".Length).Trim();
+                }
+
                 var json = decoder.Decode(token);
                 Console.WriteLine(json);
             }

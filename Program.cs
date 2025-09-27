@@ -1,3 +1,4 @@
+using CustomAuthentication.Repositories;
 using CustomAuthentication.Services;
 using CustomAuthentication.Services.Implementations;
 
@@ -12,6 +13,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddTransient<IHasher, SHA256Hasher>();
 builder.Services.AddTransient<ITokenHandler, JWTHandler>();
 builder.Services.AddSingleton<IKey, RSA256Key>();
+builder.Services.AddTransient<IUserRepository, PostgresUserRepository>();
 
 var app = builder.Build();
 
