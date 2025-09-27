@@ -17,10 +17,13 @@ services:
         environment:
             - 'POSTGRES_PASSWORD=Master1234'
         volumes:
-            - "C:/AuthenticatrionService/:/var/lib/postgresql/data"
+            - postgres-data:/var/lib/postgresql/data
         restart: unless-stopped
 
 networks:
     default:
         name: authNet
         driver: bridge
+
+volumes:
+  postgres-data:
