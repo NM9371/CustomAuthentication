@@ -25,48 +25,48 @@ namespace CustomAuthentication.Controllers
             _userRepository = userRepository;
         }
 
-        [HttpPost("Create")]
-        public async Task<ActionResult> Create(UserDTO user)
+        [HttpPost("CreateUser")]
+        public async Task<ActionResult> CreateUser(UserDTO userDTO)
         {
-            if (user == null)
+            if (userDTO == null)
             {
                 return BadRequest();
             }
 
-            User? authorizeUserAs = await _userRepository.GetByLoginAsync(user.Login);
+            User? user = await _userRepository.GetByLoginAsync(userDTO.Login);
 
-            if (authorizeUserAs != null)
+            if (user != null)
             {
                 return BadRequest("User with this login already exist");
             }
 
             await _userRepository.CreateAsync(new User
                 {
-                    Login = user.Login,
-                    Password = user.Password,
-                    PasswordHash = _hasher.GenerateHash(user.Password, out byte[] salt),
+                    Login = userDTO.Login,
+                    Password = userDTO.Password,
+                    PasswordHash = _hasher.GenerateHash(userDTO.Password, out byte[] salt),
                     HashSalt = salt
                 }
             );
             return Ok();
         }
 
-        [HttpPost("Read")]
-        public async Task<ActionResult> Read(UserDTO user)
+        [HttpPost("ValidateCredentials")]
+        public async Task<ActionResult> ValidateCredentials(UserDTO userDTO)
         {
-            if (user == null)
+            if (userDTO == null)
             {
                 return BadRequest();
             }
 
-            User? authorizeUserAs = await _userRepository.GetByLoginAsync(user.Login);
+            User? user = await _userRepository.GetByLoginAsync(userDTO.Login);
 
-            if (authorizeUserAs == null)
+            if (user == null)
             {
                 return NotFound("User with this login is not found");
             }
 
-            if (!_hasher.VerifyHash(user.Password, authorizeUserAs.HashSalt, authorizeUserAs.PasswordHash))
+            if (!_hasher.VerifyHash(userDTO.Password, user.HashSalt, user.PasswordHash))
             {
                 return BadRequest("Wrong password");
             }
@@ -77,8 +77,8 @@ namespace CustomAuthentication.Controllers
         }
 
 
-        [HttpPut("Update")]
-        public async Task<ActionResult<User>> Update(UserPasswordUpdateModel userChanges)
+        [HttpPut("UpdateCredentials")]
+        public async Task<ActionResult<User>> UpdateCredentials(UserPasswordUpdateModel userChanges)
         {
             if (userChanges == null)
             {
@@ -105,8 +105,8 @@ namespace CustomAuthentication.Controllers
             return Ok();
         }
 
-        [HttpDelete("Delete")]
-        public async Task<ActionResult<User>> Delete(string userLogin)
+        [HttpDelete("DeleteUser")]
+        public async Task<ActionResult<User>> DeleteUser(string userLogin)
         {
             string? tokenVerifyResult = _tokenWorker.VerifyToken(Request.Headers.Authorization);
             if (tokenVerifyResult != null) return BadRequest(tokenVerifyResult);
