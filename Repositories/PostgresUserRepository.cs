@@ -1,15 +1,16 @@
 using CustomAuthentication.Models;
+using CustomAuthentication.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace CustomAuthentication.Repositories
 {
     public class PostgresUserRepository : IUserRepository
     {
-        private readonly ApplicationContext _db;
+        private readonly PosrgresDbContext _db;
 
         public PostgresUserRepository()
         {
-            _db = new ApplicationContext();
+            _db = new PosrgresDbContext();
         }
         public async Task CreateAsync(User user)
         {

@@ -5,20 +5,26 @@ services:
         image: authentication-service
         container_name: authApp
         depends_on:
-            - db
+            - mongodb
+        environment:
+            - MongoSettings__ConnectionString=mongodb://root:example@mongodb:27017
+            - MongoSettings__DatabaseName=customauthentication
         ports:
             - '32770:443'
             - '32771:80'
         restart: unless-stopped
 
-    db:
-        image: postgres
-        container_name: authDB
-        environment:
-            - 'POSTGRES_PASSWORD=Master1234'
-        volumes:
-            - postgres-data:/var/lib/postgresql/data
+    mongodb:
+        image: mongo:6.0
         restart: unless-stopped
+        environment:
+          MONGO_INITDB_ROOT_USERNAME: root
+          MONGO_INITDB_ROOT_PASSWORD: example
+          MONGO_INITDB_DATABASE: customauthentication
+        volumes:
+          - mongo-data:/data/db
+        ports:
+          - "27017:27017"
 
 networks:
     default:
@@ -26,4 +32,4 @@ networks:
         driver: bridge
 
 volumes:
-  postgres-data:
+  mongo-data:

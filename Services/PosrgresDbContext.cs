@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using CustomAuthentication.Models;
 
-namespace CustomAuthentication
+namespace CustomAuthentication.Services
 {
-    public class ApplicationContext : DbContext
+    public class PosrgresDbContext : DbContext
     {
         public DbSet<User> Users { get; set; }
-        public ApplicationContext()
+        public PosrgresDbContext()
         {
             Database.EnsureCreated();
         }

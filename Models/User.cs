@@ -1,11 +1,13 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using MongoDB.Bson.Serialization.Attributes;
+using MongoDB.Bson;
 
 namespace CustomAuthentication.Models
 {
     public class User
     {
-        [Key]
-        public Guid Id { get; set; }
+        [BsonId]
+        [BsonRepresentation(BsonType.ObjectId)]
+        public string Id { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
         public byte[] PasswordHash { get; set; }
@@ -21,7 +23,6 @@ namespace CustomAuthentication.Models
 
     public class UserPasswordUpdateModel
     {
-        [Key]
         public string OldLogin { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
