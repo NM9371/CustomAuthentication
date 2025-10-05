@@ -24,6 +24,8 @@ builder.Services.AddSingleton<IMongoClient>(sp =>
     return new MongoClient(settings.ConnectionString);
 });
 builder.Services.AddSingleton<MongoDbContext>();
+builder.Services.Configure<KafkaSettings>(builder.Configuration.GetSection("Kafka"));
+builder.Services.AddSingleton<KafkaProducer>();
 
 var app = builder.Build();
 

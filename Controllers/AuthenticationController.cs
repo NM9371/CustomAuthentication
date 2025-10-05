@@ -15,14 +15,22 @@ namespace CustomAuthentication.Controllers
         private readonly ITokenHandler _tokenWorker;
         private readonly IKey _key;
         private readonly IUserRepository _userRepository;
+        private readonly KafkaProducer _kafkaProducer;
 
-        public AuthenticationController(ILogger<AuthenticationController> logger, IHasher hasher, ITokenHandler tokenWorker, IKey key, IUserRepository userRepository)
+        public AuthenticationController(
+            ILogger<AuthenticationController> logger, 
+            IHasher hasher, 
+            ITokenHandler tokenWorker, 
+            IKey key, 
+            IUserRepository userRepository, 
+            KafkaProducer kafkaProducer)
         {
             _hasher = hasher;
             _logger = logger;
             _tokenWorker = tokenWorker;
             _key = key;
             _userRepository = userRepository;
+            _kafkaProducer = kafkaProducer;
         }
 
         [HttpPost("CreateUser")]
@@ -68,9 +76,11 @@ namespace CustomAuthentication.Controllers
 
             if (!_hasher.VerifyHash(userDTO.Password, user.HashSalt, user.PasswordHash))
             {
+                await _kafkaProducer.PublishAsync($"Wrong password: {user.Login}");
                 return BadRequest("Wrong password");
             }
 
+            await _kafkaProducer.PublishAsync($"User log in: {user.Login}");
             var token = _tokenWorker.GenerateToken();
 
             return Ok(token);
