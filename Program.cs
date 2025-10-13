@@ -15,7 +15,6 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddTransient<IHasher, SHA256Hasher>();
 builder.Services.AddTransient<ITokenHandler, JWTHandler>();
-builder.Services.AddSingleton<IKey, RSA256Key>();
 
 builder.Services.AddScoped<AuthenticateUserHandler>();
 builder.Services.AddScoped<UserHandler>();
