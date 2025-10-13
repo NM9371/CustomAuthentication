@@ -2,7 +2,7 @@ using CustomAuthentication.Application.Interfaces;
 using CustomAuthentication.Domain.Entities;
 using MongoDB.Driver;
 
-namespace CustomAuthentication.Infrastructure.Persistence.Contexts
+namespace CustomAuthentication.Infrastructure.Persistence.MongoDB.Repositories
 {
     public class MongoUserRepository : IUserRepository
     {

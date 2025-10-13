@@ -1,6 +1,6 @@
 using CustomAuthentication.Application.Interfaces;
 using CustomAuthentication.Application.UseCases;
-using CustomAuthentication.Infrastructure.Persistence.Contexts;
+using CustomAuthentication.Infrastructure.Persistence.MongoDB.Repositories;
 using CustomAuthentication.Infrastructure.Services;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;

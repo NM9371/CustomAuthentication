@@ -3,7 +3,7 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using System.Reflection;
 
-namespace CustomAuthentication.Infrastructure.Persistence.Context.MongoDB.Entities;
+namespace CustomAuthentication.Infrastructure.Persistence.MongoDB.Entities;
 
 public class MongoUserEntity
 {

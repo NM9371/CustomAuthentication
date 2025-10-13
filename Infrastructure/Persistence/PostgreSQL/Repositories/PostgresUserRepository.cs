@@ -1,9 +1,9 @@
 using CustomAuthentication.Application.Interfaces;
 using CustomAuthentication.Domain.Entities;
-using CustomAuthentication.Infrastructure.Persistence.Contexts.PostgreSQL;
+using CustomAuthentication.Infrastructure.Persistence.PostgreSQL.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace CustomAuthentication.Infrastructure.Persistence.Contexts
+namespace CustomAuthentication.Infrastructure.Persistence.PostgreSQL.Repositories
 {
     public class PostgresUserRepository : IUserRepository
     {
