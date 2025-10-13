@@ -13,14 +13,16 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddTransient<IHasher, SHA256Hasher>();
-builder.Services.AddTransient<ITokenHandler, JWTHandler>();
+
+builder.Services.AddSingleton<IHasher, SHA256Hasher>();
+builder.Services.AddSingleton<ITokenHandler, JWTHandler>();
 
 builder.Services.AddScoped<AuthenticateUserHandler>();
 builder.Services.AddScoped<UserHandler>();
 
 builder.Services.AddTransient<IUserRepository, MongoUserRepository>();
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("MongoSettings"));
+
 builder.Services.AddSingleton<IMongoClient>(sp =>
 {
     var settings = sp.GetRequiredService<IOptions<MongoDbSettings>>().Value;

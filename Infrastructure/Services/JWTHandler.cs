@@ -11,11 +11,12 @@ namespace CustomAuthentication.Infrastructure.Services
 {
     public class JWTHandler : ITokenHandler
     {
+        private RSA _key = RSA.Create();
+
         public string GenerateToken(string? userID, string login)
         {
-            RSA RSA256Key = RSA.Create();
             string token = JwtBuilder.Create()
-                      .WithAlgorithm(new RS256Algorithm(RSA256Key, RSA256Key))
+                      .WithAlgorithm(new RS256Algorithm(_key, _key))
                       .AddClaim("exp", DateTimeOffset.UtcNow.AddMinutes(1).ToUnixTimeSeconds())
                       .AddClaim("login", login)
                       .AddClaim("userId", userID)
@@ -27,12 +28,11 @@ namespace CustomAuthentication.Infrastructure.Services
         {
             try
             {
-                RSA RSA256Key = RSA.Create();
                 IJsonSerializer serializer = new JsonNetSerializer();
                 IDateTimeProvider provider = new UtcDateTimeProvider();
                 IJwtValidator validator = new JwtValidator(serializer, provider);
                 IBase64UrlEncoder urlEncoder = new JwtBase64UrlEncoder();
-                IJwtAlgorithm algorithm = new RS256Algorithm(RSA256Key, RSA256Key);
+                IJwtAlgorithm algorithm = new RS256Algorithm(_key, _key);
                 IJwtDecoder decoder = new JwtDecoder(serializer, validator, urlEncoder, algorithm);
 
                 if (token.StartsWith("Bearer "))
