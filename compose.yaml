@@ -14,7 +14,7 @@ services:
             - Kafka__Topic=user-events
         ports:
             - '32770:443'
-            - '32771:80'
+            - '32771:8080'
         restart: unless-stopped
 
     mongodb:
