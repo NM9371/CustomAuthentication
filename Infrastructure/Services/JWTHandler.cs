@@ -1,11 +1,13 @@
+using CustomAuthentication.Application.Interfaces;
 using JWT;
 using JWT.Algorithms;
 using JWT.Builder;
 using JWT.Exceptions;
 using JWT.Serializers;
 using System.Security.Cryptography;
+using System.Text.Json;
 
-namespace CustomAuthentication.Services.Implementations
+namespace CustomAuthentication.Infrastructure.Services
 {
     public class JWTHandler : ITokenHandler
     {
@@ -16,17 +18,18 @@ namespace CustomAuthentication.Services.Implementations
             _key = key;
         }
 
-        public string GenerateToken()
+        public string GenerateToken(string? userID, string login)
         {
             RSA RSA256Key = _key.GetOrAdd();
             string token = JwtBuilder.Create()
                       .WithAlgorithm(new RS256Algorithm(RSA256Key, RSA256Key))
                       .AddClaim("exp", DateTimeOffset.UtcNow.AddMinutes(1).ToUnixTimeSeconds())
-                      .AddClaim("claim1", 0)
-                      .AddClaim("claim2", "claim2-value")
+                      .AddClaim("login", login)
+                      .AddClaim("userId", userID)
                       .Encode();
             return token;
         }
+
         public string? VerifyToken(string token)
         {
             try
@@ -43,24 +46,31 @@ namespace CustomAuthentication.Services.Implementations
                 {
                     token = token.Substring("Bearer ".Length).Trim();
                 }
-
                 var json = decoder.Decode(token);
-                Console.WriteLine(json);
+                var doc = JsonDocument.Parse(json);
+                var root = doc.RootElement;
+                var userId = root.GetProperty("userId").GetString();
+
+                return userId;
+
             }
             catch (TokenNotYetValidException)
             {
-                return "Token is not valid yet";
+                throw new UnauthorizedAccessException("Token is not valid yet");
             }
             catch (TokenExpiredException)
             {
-                return "Token has expired";
+                throw new UnauthorizedAccessException("Token has expired");
             }
             catch (SignatureVerificationException)
             {
-                return "Token has invalid signature";
+                throw new UnauthorizedAccessException("Token has invalid signature");
+            }
+            catch (Exception ex)
+            {
+                throw new UnauthorizedAccessException(ex.Message);
             }
 
-            return null;
         }
 
     }

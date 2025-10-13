@@ -1,8 +1,9 @@
-using CustomAuthentication.Models;
-using CustomAuthentication.Services;
+using CustomAuthentication.Application.Interfaces;
+using CustomAuthentication.Domain.Entities;
+using CustomAuthentication.Infrastructure.Persistence.Contexts.PostgreSQL;
 using Microsoft.EntityFrameworkCore;
 
-namespace CustomAuthentication.Repositories
+namespace CustomAuthentication.Infrastructure.Persistence.Contexts
 {
     public class PostgresUserRepository : IUserRepository
     {
@@ -12,7 +13,7 @@ namespace CustomAuthentication.Repositories
         {
             _db = new PosrgresDbContext();
         }
-        public async Task CreateAsync(User user)
+        public async Task AddAsync(User user)
         {
             _db.Users.Add(user);
             await _db.SaveChangesAsync();
@@ -21,6 +22,11 @@ namespace CustomAuthentication.Repositories
         public async Task<User?> GetByLoginAsync(string login)
         {
             return await _db.Users.AsNoTracking().FirstOrDefaultAsync(x => x.Login == login);
+        }
+
+        public async Task<User?> GetByUserIDAsync(string userId)
+        {
+            return await _db.Users.AsNoTracking().FirstOrDefaultAsync(x => x.Id == userId);
         }
 
         public async Task ChangeCredentialsAsync(User user)

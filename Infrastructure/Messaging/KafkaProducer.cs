@@ -26,6 +26,6 @@ public class KafkaProducer
 
 public class KafkaSettings
 {
-    public string BootstrapServers { get; set; }
-    public string Topic { get; set; }
+    public required string BootstrapServers { get; set; }
+    public required string Topic { get; set; }
 }

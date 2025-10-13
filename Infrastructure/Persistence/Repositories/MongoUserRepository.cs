@@ -1,7 +1,8 @@
-using CustomAuthentication.Models;
+using CustomAuthentication.Application.Interfaces;
+using CustomAuthentication.Domain.Entities;
 using MongoDB.Driver;
 
-namespace CustomAuthentication.Repositories
+namespace CustomAuthentication.Infrastructure.Persistence.Contexts
 {
     public class MongoUserRepository : IUserRepository
     {
@@ -12,11 +13,14 @@ namespace CustomAuthentication.Repositories
             _users = ctx.Users;
         }
 
-        public async Task CreateAsync(User user) =>
+        public async Task AddAsync(User user) =>
             await _users.InsertOneAsync(user);
 
         public async Task<User?> GetByLoginAsync(string login) =>
             await _users.Find(u => u.Login == login).FirstOrDefaultAsync();
+
+        public async Task<User?> GetByUserIDAsync(string userID) =>
+            await _users.Find(u => u.Id == userID).FirstOrDefaultAsync();
 
         public async Task ChangeCredentialsAsync(User user) =>
             await _users.ReplaceOneAsync(u => u.Id == user.Id, user);

@@ -1,11 +1,11 @@
-using CustomAuthentication.Models;
+using CustomAuthentication.Domain.Entities;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
 public class MongoDbSettings
 {
-    public string ConnectionString { get; set; }
-    public string DatabaseName { get; set; }
+    public required string ConnectionString { get; set; }
+    public required string DatabaseName { get; set; }
 }
 
 public class MongoDbContext

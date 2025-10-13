@@ -1,6 +1,7 @@
-using CustomAuthentication.Repositories;
-using CustomAuthentication.Services;
-using CustomAuthentication.Services.Implementations;
+using CustomAuthentication.Application.Interfaces;
+using CustomAuthentication.Application.UseCases;
+using CustomAuthentication.Infrastructure.Persistence.Contexts;
+using CustomAuthentication.Infrastructure.Services;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
@@ -15,6 +16,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddTransient<IHasher, SHA256Hasher>();
 builder.Services.AddTransient<ITokenHandler, JWTHandler>();
 builder.Services.AddSingleton<IKey, RSA256Key>();
+
+builder.Services.AddScoped<AuthenticateUserHandler>();
+builder.Services.AddScoped<UserHandler>();
 
 builder.Services.AddTransient<IUserRepository, MongoUserRepository>();
 builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("MongoSettings"));

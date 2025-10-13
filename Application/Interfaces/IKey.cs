@@ -1,6 +1,6 @@
 ﻿using System.Security.Cryptography;
 
-namespace CustomAuthentication.Services
+namespace CustomAuthentication.Application.Interfaces
 {
     public interface IKey
     {

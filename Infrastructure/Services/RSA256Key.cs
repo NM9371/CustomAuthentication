@@ -1,6 +1,7 @@
+using CustomAuthentication.Application.Interfaces;
 using System.Security.Cryptography;
 
-namespace CustomAuthentication.Services.Implementations
+namespace CustomAuthentication.Infrastructure.Services
 {
     public class RSA256Key : IKey
     {

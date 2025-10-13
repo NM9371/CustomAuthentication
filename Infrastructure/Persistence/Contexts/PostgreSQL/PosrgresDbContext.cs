@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using CustomAuthentication.Models;
+using CustomAuthentication.Domain.Entities;
 
-namespace CustomAuthentication.Services
+namespace CustomAuthentication.Infrastructure.Persistence.Contexts.PostgreSQL
 {
     public class PosrgresDbContext : DbContext
     {
